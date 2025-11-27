@@ -4,7 +4,7 @@
 สร้าง Hospital Middleware System API สำหรับค้นหาข้อมูลผู้ป่วยจากระบบ HIS
 
 ## 📦 Tech Stack
-- **Backend**: Go 1.25 + Gin Framework
+- **Backend**: Go 1.24 + Gin Framework
 - **Frontend**: React 19 + Vite + Tailwind CSS v4
 - **Database**: PostgreSQL 16
 - **Infrastructure**: Docker Compose + Nginx

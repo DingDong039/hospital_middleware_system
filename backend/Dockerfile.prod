@@ -1,0 +1,78 @@
+# ==========================================
+# Multi-stage Production Build for Go Backend
+# ==========================================
+
+# Build stage
+FROM golang:1.24-alpine AS builder
+
+WORKDIR /app
+
+# Install build dependencies
+RUN apk add --no-cache git make
+
+# Copy go dependency files
+COPY go.mod go.sum ./
+
+# Download dependencies with verification
+RUN go mod download && go mod verify
+
+# Copy source code
+COPY . .
+
+# Build the application with optimizations
+# -ldflags="-s -w" = Strip debug info and symbol table (reduce binary size)
+# -trimpath = Remove file system paths from binary
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+    go build \
+    -a \
+    -installsuffix cgo \
+    -ldflags="-s -w -X main.version=1.0.0 -X main.buildTime=$(date -u +%Y%m%d.%H%M%S)" \
+    -trimpath \
+    -o server \
+    ./cmd/main.go
+
+# Verify the binary was created
+RUN ls -lh ./server && chmod +x ./server
+
+# ==========================================
+# Runtime stage - Minimal production image
+# ==========================================
+FROM alpine:latest
+
+# Install runtime dependencies
+RUN apk --no-cache add \
+    ca-certificates \
+    wget \
+    tzdata \
+    && update-ca-certificates
+
+# Set timezone to Bangkok (optional)
+ENV TZ=Asia/Bangkok
+
+# Create non-root user for security
+RUN addgroup -g 1000 appuser && \
+    adduser -D -u 1000 -G appuser appuser
+
+WORKDIR /app
+
+# Copy binary from builder
+COPY --from=builder /app/server .
+
+# Copy migrations (optional, if needed at runtime)
+COPY --from=builder /app/migrations ./migrations
+
+# Change ownership to non-root user
+RUN chown -R appuser:appuser /app
+
+# Switch to non-root user
+USER appuser
+
+# Expose port
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1
+
+# Run the application
+CMD ["./server"]

@@ -10,7 +10,7 @@ export interface ErrorInfo {
 export function parseError(error: unknown): ErrorInfo {
   // Network error (no response from server)
   if (axios.isAxiosError(error)) {
-    const axiosError = error as AxiosError<{ error?: { message?: string } }>
+    const axiosError = error as AxiosError<{ error?: { message?: string; code?: string } }>
 
     // Server returned an error response
     if (axiosError.response) {
