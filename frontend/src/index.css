@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Custom Fonts */
+@theme {
+  --font-sans: 'Sarabun', sans-serif;
+}
+
+/* Custom Colors for Healthcare Theme */
+@theme {
+  --color-primary-50: #e6f0ff;
+  --color-primary-100: #cce0ff;
+  --color-primary-200: #99c2ff;
+  --color-primary-300: #66a3ff;
+  --color-primary-400: #3385ff;
+  --color-primary-500: #0066cc;
+  --color-primary-600: #0052a3;
+  --color-primary-700: #003d7a;
+  --color-primary-800: #002952;
+  --color-primary-900: #001429;
+
+  --color-secondary-50: #e6f7f7;
+  --color-secondary-100: #ccefef;
+  --color-secondary-200: #99dfdf;
+  --color-secondary-300: #66cfcf;
+  --color-secondary-400: #33bfbf;
+  --color-secondary-500: #008080;
+  --color-secondary-600: #006666;
+  --color-secondary-700: #004d4d;
+  --color-secondary-800: #003333;
+  --color-secondary-900: #001a1a;
+}
+
+/* Base Styles */
+body {
+  font-family: 'Sarabun', sans-serif;
+  background-color: #f5f7fa;
+  color: #333333;
+}
+
+/* Focus States */
+input:focus, select:focus, button:focus {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
