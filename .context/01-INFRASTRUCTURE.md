@@ -33,8 +33,8 @@ services:
 # Database
 POSTGRES_HOST=postgres
 POSTGRES_PORT=5432
-POSTGRES_USER=agnos
-POSTGRES_PASSWORD=agnos_secret
+POSTGRES_USER=agnose_hms
+POSTGRES_PASSWORD=your-password-db
 POSTGRES_DB=hospital_middleware
 
 # JWT

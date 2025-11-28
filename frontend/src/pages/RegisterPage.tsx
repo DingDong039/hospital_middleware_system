@@ -1,85 +1,85 @@
-import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import { Home, UserPlus } from 'lucide-react'
-import { Input } from '@/components/ui/Input'
-import { Button } from '@/components/ui/Button'
-import { Alert } from '@/components/ui/Alert'
-import { Card } from '@/components/ui/Card'
-import HospitalSelect from '@/components/ui/HospitalSelect'
-import { apiService } from '@/services/api'
-
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import { Home, UserPlus } from "lucide-react";
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
+import { Alert } from "@/components/ui/Alert";
+import { Card } from "@/components/ui/Card";
+import HospitalSelect from "@/components/ui/HospitalSelect";
+import { apiService } from "@/services/api";
+import { getErrorMessage } from "@/utils/errorHandler";
 
 const ROLES = [
-  { value: 'staff', label: 'Staff' },
-  { value: 'admin', label: 'Admin' },
-  { value: 'doctor', label: 'Doctor' },
-]
+  { value: "staff", label: "Staff" },
+  { value: "admin", label: "Admin" },
+  { value: "doctor", label: "Doctor" },
+];
 
 interface FormData {
-  hospital_code: string
-  username: string
-  password: string
-  confirm_password: string
-  first_name: string
-  last_name: string
-  email: string
-  role: string
+  hospital_code: string;
+  username: string;
+  password: string;
+  confirm_password: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  role: string;
 }
 
 export default function RegisterPage() {
-  const navigate = useNavigate()
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState(false)
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
   const [formData, setFormData] = useState<FormData>({
-    hospital_code: '',
-    username: '',
-    password: '',
-    confirm_password: '',
-    first_name: '',
-    last_name: '',
-    email: '',
-    role: 'staff',
-  })
+    hospital_code: "",
+    username: "",
+    password: "",
+    confirm_password: "",
+    first_name: "",
+    last_name: "",
+    email: "",
+    role: "staff",
+  });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const validateForm = (): boolean => {
     if (!formData.hospital_code) {
-      setError('กรุณาเลือกโรงพยาบาล')
-      return false
+      setError("กรุณาเลือกโรงพยาบาล");
+      return false;
     }
     if (!formData.username || formData.username.length < 3) {
-      setError('ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร')
-      return false
+      setError("ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร");
+      return false;
     }
     if (!formData.password || formData.password.length < 6) {
-      setError('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร')
-      return false
+      setError("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
+      return false;
     }
     if (formData.password !== formData.confirm_password) {
-      setError('รหัสผ่านไม่ตรงกัน')
-      return false
+      setError("รหัสผ่านไม่ตรงกัน");
+      return false;
     }
     if (formData.email && !formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-      setError('อีเมลไม่ถูกต้อง')
-      return false
+      setError("อีเมลไม่ถูกต้อง");
+      return false;
     }
-    return true
-  }
+    return true;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError(null)
+    e.preventDefault();
+    setError(null);
 
-    if (!validateForm()) return
+    if (!validateForm()) return;
 
-    setLoading(true)
+    setLoading(true);
 
     try {
       const response = await apiService.createStaff({
@@ -90,29 +90,28 @@ export default function RegisterPage() {
         last_name: formData.last_name || undefined,
         email: formData.email || undefined,
         role: formData.role,
-      })
+      });
 
       if (!response.success) {
-        setError(response.error?.message || 'Registration failed')
-        return
+        setError(response.error?.message || "Registration failed");
+        return;
       }
 
-      setSuccess(true)
+      setSuccess(true);
       setTimeout(() => {
-        navigate('/login')
-      }, 2000)
+        navigate("/login");
+      }, 2000);
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : 'Registration failed'
-      setError(errorMsg)
+      setError(getErrorMessage(err));
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   if (success) {
     return (
-      <div className="min-h-screen bg-linear-to-br from-blue-50 to-teal-50 flex items-center justify-center px-4">
-        <Card padding="lg" className="max-w-md w-full text-center">
+      <div className="min-h-screen **bg-linear-to-br** from-blue-50 to-teal-50 flex items-center justify-center px-4">
+        <Card className="max-w-md w-full text-center p-6 sm:p-8 rounded-xl shadow-2xl backdrop-blur-sm bg-white/80">
           <Alert
             type="success"
             title="สำเร็จ!"
@@ -120,7 +119,7 @@ export default function RegisterPage() {
           />
         </Card>
       </div>
-    )
+    );
   }
 
   return (
@@ -131,9 +130,7 @@ export default function RegisterPage() {
           <div className="flex justify-center mb-4">
             <Home className="w-12 h-12 text-blue-600" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            ลงทะเบียน
-          </h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">ลงทะเบียน</h1>
           <p className="text-gray-600">สร้างบัญชีพนักงานใหม่</p>
         </div>
 
@@ -159,7 +156,7 @@ export default function RegisterPage() {
               type="text"
               value={formData.username}
               onChange={handleChange}
-              placeholder=""
+              placeholder="Username"
               required
             />
 
@@ -209,7 +206,7 @@ export default function RegisterPage() {
               type="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="email@example.com"
+              placeholder="e.g. email@example.com"
             />
 
             <div>
@@ -247,7 +244,7 @@ export default function RegisterPage() {
 
           <div className="mt-6 text-center">
             <p className="text-gray-600 text-sm">
-              มีบัญชีแล้ว?{' '}
+              มีบัญชีแล้ว?{" "}
               <Link
                 to="/login"
                 className="font-medium text-blue-600 hover:text-blue-700"
@@ -259,5 +256,5 @@ export default function RegisterPage() {
         </Card>
       </div>
     </div>
-  )
+  );
 }

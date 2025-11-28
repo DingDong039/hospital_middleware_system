@@ -39,8 +39,8 @@ export function Alert({ type, title, message, onClose }: AlertProps) {
 
   return (
     <div className={`rounded-lg border ${style.bg} ${style.border} ${style.text} p-4`}>
-      <div className="flex items-start">
-        <div className="shrink-0 mr-3 mt-0.5">{style.icon}</div>
+      <div className="flex items-center">
+        <div className="shrink-0 mr-3">{style.icon}</div>
         <div className="flex-1">
           {title && <h4 className="font-medium mb-1">{title}</h4>}
           <p className="text-sm">{message}</p>

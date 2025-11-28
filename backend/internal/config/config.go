@@ -52,14 +52,19 @@ func Load() *Config {
 	}
 
 	// Debug: check what was loaded
-	host := getEnv("POSTGRES_HOST", "localhost")
-	password := getEnv("POSTGRES_PASSWORD", "agnos_secret")
-	log.Printf("DEBUG: POSTGRES_HOST = %s", host)
-	log.Printf("DEBUG: POSTGRES_PASSWORD = %s", password)
+	// host := getEnv("POSTGRES_HOST", "localhost")
+	// userDb := getEnv("POSTGRES_USER", "")
+	// passwordDb := getEnv("POSTGRES_PASSWORD", "")
+	// jwtsecret := getEnv("JWT_SECRET", "")
+
+	// log.Printf("DEBUG: POSTGRES_HOST = %s", host)
+	// log.Printf("DEBUG: POSTGRES_USER = %s", userDb)
+	// log.Printf("DEBUG: POSTGRES_PASSWORD = %s", passwordDb)
+	// log.Printf("DEBUG: JwtSecret = %s", jwtsecret)
 
 	viper.AutomaticEnv()
 
-	return &Config{
+	cfg := &Config{
 		Server: ServerConfig{
 			Port: getEnv("SERVER_PORT", "8080"),
 			Mode: getEnv("GIN_MODE", "debug"),
@@ -67,16 +72,26 @@ func Load() *Config {
 		Database: DatabaseConfig{
 			Host:     getEnv("POSTGRES_HOST", "localhost"),
 			Port:     getEnv("POSTGRES_PORT", "5432"),
-			User:     getEnv("POSTGRES_USER", "agnos"),
-			Password: getEnv("POSTGRES_PASSWORD", "agnos_secret"),
+			User:     getEnv("POSTGRES_USER", ""),
+			Password: getEnv("POSTGRES_PASSWORD", ""),
 			DBName:   getEnv("POSTGRES_DB", "hospital_middleware"),
 			SSLMode:  getEnv("POSTGRES_SSL_MODE", "disable"),
 		},
 		JWT: JWTConfig{
-			Secret:    getEnv("JWT_SECRET", "default-secret-change-in-production"),
+			Secret:    getEnv("JWT_SECRET", ""),
 			ExpiresIn: parseDuration(getEnv("JWT_EXPIRY", "24h")),
 		},
 	}
+
+	// Validate required configuration
+	if cfg.Database.User == "" || cfg.Database.Password == "" {
+		log.Fatal("Required database credentials not provided")
+	}
+	if cfg.JWT.Secret == "" {
+		log.Fatal("JWT_SECRET is required")
+	}
+
+	return cfg
 }
 
 func getEnv(key, defaultValue string) string {

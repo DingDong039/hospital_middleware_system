@@ -47,7 +47,7 @@ export default function LoginPage() {
               type="text"
               value={formData.username}
               onChange={handleChange}
-              placeholder=""
+              placeholder="Username"
               required
             />
 
@@ -87,7 +87,7 @@ export default function LoginPage() {
 
         {/* Footer */}
         <div className="text-center text-sm text-gray-500">
-          <p>© 2025 Agnos Hospital Middleware System</p>
+          <p>© 2025 Hospital Middleware System</p>
         </div>
       </div>
     </div>

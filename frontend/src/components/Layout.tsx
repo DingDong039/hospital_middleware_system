@@ -1,15 +1,15 @@
-import { Outlet, useNavigate } from 'react-router-dom'
-import { LogOut, Home } from 'lucide-react'
-import { useAuthStore } from '@/store/authStore'
+import { Outlet, useNavigate } from "react-router-dom";
+import { LogOut, Home } from "lucide-react";
+import { useAuthStore } from "@/store/authStore";
 
 export default function Layout() {
-  const { staff, clearAuth } = useAuthStore()
-  const navigate = useNavigate()
+  const { staff, clearAuth } = useAuthStore();
+  const navigate = useNavigate();
 
   const handleLogout = () => {
-    clearAuth()
-    navigate('/login')
-  }
+    clearAuth();
+    navigate("/login");
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -20,7 +20,7 @@ export default function Layout() {
             <div className="flex items-center">
               <Home className="w-8 h-8 text-blue-600 mr-3" />
               <h1 className="text-2xl font-bold text-gray-900">
-                ระบบค้นหาผู้ป่วย
+                Hospital Middleware System
               </h1>
             </div>
             <div className="flex items-center space-x-4">
@@ -34,7 +34,7 @@ export default function Layout() {
               </div>
               <button
                 onClick={handleLogout}
-                className="inline-flex items-center px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors"
+                className="inline-flex items-center px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors cursor-pointer"
               >
                 <LogOut className="w-4 h-4 mr-2" />
                 ออกจากระบบ
@@ -49,5 +49,5 @@ export default function Layout() {
         <Outlet />
       </main>
     </div>
-  )
+  );
 }

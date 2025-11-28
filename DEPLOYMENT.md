@@ -55,9 +55,9 @@ openssl rand -base64 32
 
 ```env
 # PostgreSQL
-POSTGRES_USER=agnos_prod
+POSTGRES_USER=agnos_hms
 POSTGRES_PASSWORD=xY9#mK2$pL5@nQ8wR3vT7
-POSTGRES_DB=hospital_middleware_prod
+POSTGRES_DB=hospital_middleware
 POSTGRES_PORT_EXTERNAL=5432
 POSTGRES_SSL_MODE=require
 
@@ -88,7 +88,7 @@ POSTGRES_PORT=5432
 
 ```bash
 # Build และรัน production
-docker-compose -f docker-compose.prod.yml up -d
+docker-compose -f docker-compose.prod.yml up -d --build
 
 # ดู logs
 docker-compose -f docker-compose.prod.yml logs -f
@@ -96,7 +96,7 @@ docker-compose -f docker-compose.prod.yml logs -f
 # หยุดระบบ
 docker-compose -f docker-compose.prod.yml down
 
-# หยุดและลบ volumes (ระวัง! จะลบข้อมูลทั้งหมด)
+# หยุดและลบ volumes
 docker-compose -f docker-compose.prod.yml down -v
 ```
 
@@ -200,10 +200,10 @@ docker-compose -f docker-compose.prod.yml up -d --build frontend
 
 ```bash
 # Backup database
-docker exec agnos-postgres-prod pg_dump -U agnos_prod hospital_middleware_prod > backup_$(date +%Y%m%d_%H%M%S).sql
+docker exec agnos-postgres-prod pg_dump -U agnos_hms hospital_middleware > backup_$(date +%Y%m%d_%H%M%S).sql
 
 # Restore database
-docker exec -i agnos-postgres-prod psql -U agnos_prod hospital_middleware_prod < backup.sql
+docker exec -i agnos-postgres-prod psql -U agnos_hms hospital_middleware < backup.sql
 ```
 
 ### View Resource Usage
@@ -235,12 +235,6 @@ docker system prune -a --volumes
 
 - [ ] เปลี่ยน `POSTGRES_PASSWORD` เป็นรหัสที่ปลอดภัย
 - [ ] เปลี่ยน `JWT_SECRET` เป็นค่าสุ่มที่ยาวพอ (64+ characters)
-- [ ] ตั้ง `GIN_MODE=release`
-- [ ] เปิด `POSTGRES_SSL_MODE=require`
-- [ ] ไม่ commit ไฟล์ `.env` เข้า git
-- [ ] ตั้ง firewall rules สำหรับ production
-- [ ] ตั้ง HTTPS/SSL certificate (แนะนำ Let's Encrypt)
-- [ ] Review nginx rate limiting settings
 
 ---
 
@@ -295,7 +289,7 @@ docker-compose -f docker-compose.prod.yml logs -f | grep -i error
 
 ```bash
 # เชื่อมต่อ PostgreSQL
-docker exec -it agnos-postgres-prod psql -U agnos_prod -d hospital_middleware_prod
+docker exec -it agnos-postgres-prod psql -U agnos_hms -d hospital_middleware
 
 # SQL Commands
 SELECT * FROM pg_stat_activity;

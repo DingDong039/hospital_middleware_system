@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { Alert } from '@/components/ui/Alert'
 import { Card } from '@/components/ui/Card'
 import { apiService } from '@/services/api'
+import { getErrorMessage } from '@/utils/errorHandler'
 
 interface Patient {
   id: string
@@ -83,8 +84,7 @@ export default function SearchPage() {
       setPatients(response.data?.patients || [])
       setSearched(true)
     } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : 'Search failed'
-      setError(errorMsg)
+      setError(getErrorMessage(err))
     } finally {
       setLoading(false)
     }
@@ -168,7 +168,7 @@ export default function SearchPage() {
                 type="text"
                 value={criteria.first_name}
                 onChange={handleChange}
-                placeholder="สมชาย"
+                placeholder="ชื่อ"
               />
 
               <Input
@@ -203,7 +203,7 @@ export default function SearchPage() {
                 type="tel"
                 value={criteria.phone_number}
                 onChange={handleChange}
-                placeholder="0812345678"
+                placeholder="e.g. 02xxxxxxxx"
               />
 
               <Input
@@ -212,7 +212,7 @@ export default function SearchPage() {
                 type="email"
                 value={criteria.email}
                 onChange={handleChange}
-                placeholder="patient@example.com"
+                placeholder="e.g. email@example.com"
               />
             </div>
           )}

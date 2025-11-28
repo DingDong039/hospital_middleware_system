@@ -55,8 +55,16 @@ class ApiService {
   async createStaff(
     data: CreateStaffRequest
   ): Promise<ApiResponse<CreateStaffResponse>> {
-    const response = await this.client.post('/staff/create', data)
-    return response.data
+    try {
+      const response = await this.client.post('/staff/create', data)
+      return response.data
+    } catch (error) {
+      if (error instanceof AxiosError && error.response?.data) {
+        // Return the API error response structure
+        return error.response.data
+      }
+      throw error
+    }
   }
 
   async searchPatients(
