@@ -12,11 +12,17 @@ type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
 	JWT      JWTConfig
+	CORS     CORSConfig
 }
 
 type ServerConfig struct {
 	Port string
 	Mode string
+}
+
+type CORSConfig struct {
+	AllowedOrigins string // Comma-separated list of allowed origins
+	Environment    string // "development" or "production"
 }
 
 type DatabaseConfig struct {
@@ -80,6 +86,10 @@ func Load() *Config {
 		JWT: JWTConfig{
 			Secret:    getEnv("JWT_SECRET", ""),
 			ExpiresIn: parseDuration(getEnv("JWT_EXPIRY", "24h")),
+		},
+		CORS: CORSConfig{
+			AllowedOrigins: getEnv("CORS_ALLOWED_ORIGINS", "*"), // "*" for development, specific domains for production
+			Environment:    getEnv("ENVIRONMENT", "development"),
 		},
 	}
 

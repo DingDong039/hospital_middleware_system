@@ -53,6 +53,9 @@ func NewRouter(db *pgxpool.Pool, cfg *config.Config) *Router {
 func (r *Router) SetupRoutes() *gin.Engine {
 	router := gin.Default()
 
+	// Security headers middleware (must be before CORS)
+	router.Use(middleware.SecurityHeaders())
+
 	// CORS middleware
 	router.Use(middleware.CORS())
 
