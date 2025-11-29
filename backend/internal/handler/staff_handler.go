@@ -25,7 +25,7 @@ func NewStaffHandler(staffService *service.StaffService) *StaffHandler {
 func (h *StaffHandler) Create(c *gin.Context) {
 	var req domain.CreateStaffRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ValidationError(c, err.Error())
+		ValidationError(c, err)
 		return
 	}
 
@@ -62,7 +62,7 @@ func (h *StaffHandler) Create(c *gin.Context) {
 func (h *StaffHandler) Login(c *gin.Context) {
 	var req domain.LoginRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ValidationError(c, err.Error())
+		ValidationError(c, err)
 		return
 	}
 

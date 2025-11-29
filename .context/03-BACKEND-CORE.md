@@ -19,7 +19,7 @@ github.com/golang-jwt/jwt/v5       // JWT authentication
 
 // Utilities
 github.com/spf13/viper             // Configuration
-github.com/go-playground/validator // Validation
+github.com/go-playground/validator/v10  // Validation
 golang.org/x/crypto                // Password hashing
 
 // Development
@@ -105,10 +105,10 @@ backend/
 │       ├── auth.go
 │       └── cors.go
 ├── pkg/                         # Shared packages
-│   ├── database/
-│   │   └── postgres.go
-│   └── validator/
-│       └── validator.go
+│   └── database/
+│       └── postgres.go
+├── docs/
+│   └── VALIDATOR-GUIDE.md       # Validation guidelines
 └── migrations/
 ```
 

@@ -23,9 +23,9 @@ type Staff struct {
 
 // LoginRequest represents staff login request
 type LoginRequest struct {
-	Username     string `json:"username" binding:"required" form:"username"`
-	Password     string `json:"password" binding:"required" form:"password"`
-	HospitalCode string `json:"hospital_code" binding:"required" form:"hospital_code"`
+	Username     string `json:"username" binding:"required,min=3,max=50" form:"username"`
+	Password     string `json:"password" binding:"required,min=6,max=100" form:"password"`
+	HospitalCode string `json:"hospital_code" binding:"required,min=2,max=10" form:"hospital_code"`
 
 	// Internal field set after validation
 	HospitalID string `json:"-"`
@@ -33,13 +33,13 @@ type LoginRequest struct {
 
 // CreateStaffRequest represents staff creation request
 type CreateStaffRequest struct {
-	HospitalCode string  `json:"hospital_code" binding:"required"`
-	Username     string  `json:"username" binding:"required,min=3"`
-	Password     string  `json:"password" binding:"required,min=6"`
-	FirstName    *string `json:"first_name"`
-	LastName     *string `json:"last_name"`
-	Email        *string `json:"email"`
-	Role         string  `json:"role" binding:"required"`
+	HospitalCode string  `json:"hospital_code" binding:"required,min=2,max=10"`
+	Username     string  `json:"username" binding:"required,min=3,max=50,alphanum"`
+	Password     string  `json:"password" binding:"required,min=6,max=100"`
+	FirstName    *string `json:"first_name" binding:"omitempty,min=2,max=100"`
+	LastName     *string `json:"last_name" binding:"omitempty,min=2,max=100"`
+	Email        *string `json:"email" binding:"omitempty,email"`
+	Role         string  `json:"role" binding:"required,oneof=admin doctor nurse staff"`
 
 	// Internal field set after validation
 	HospitalID string `json:"-"`

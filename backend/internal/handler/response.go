@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/go-playground/validator/v10"
 )
 
 // Response represents a standard API response
@@ -16,8 +17,9 @@ type Response struct {
 
 // ErrorInfo represents error details
 type ErrorInfo struct {
-	Code    string `json:"code"`
-	Message string `json:"message"`
+	Code    string                 `json:"code"`
+	Message string                 `json:"message"`
+	Fields  map[string]string      `json:"fields,omitempty"` // Field-level validation errors
 }
 
 // Error codes
@@ -53,9 +55,55 @@ func Error(c *gin.Context, status int, code, message string) {
 	})
 }
 
-// ValidationError sends a validation error response
-func ValidationError(c *gin.Context, message string) {
-	Error(c, http.StatusBadRequest, ErrCodeValidation, message)
+// ValidationError sends a validation error response with detailed field errors
+func ValidationError(c *gin.Context, err error) {
+	// Try to extract validator.ValidationErrors
+	fieldErrors := make(map[string]string)
+
+	if errors, ok := err.(validator.ValidationErrors); ok {
+		for _, fe := range errors {
+			fieldErrors[fe.Field()] = getValidationErrorMsg(fe)
+		}
+
+		c.JSON(http.StatusBadRequest, Response{
+			Success: false,
+			Error: &ErrorInfo{
+				Code:    ErrCodeValidation,
+				Message: "Validation failed",
+				Fields:  fieldErrors,
+			},
+		})
+		return
+	}
+
+	// Fallback to simple error message
+	Error(c, http.StatusBadRequest, ErrCodeValidation, err.Error())
+}
+
+// getValidationErrorMsg returns a human-readable error message for a field error
+func getValidationErrorMsg(fe validator.FieldError) string {
+	switch fe.Tag() {
+	case "required":
+		return "This field is required"
+	case "email":
+		return "Invalid email format"
+	case "min":
+		return "Minimum length is " + fe.Param()
+	case "max":
+		return "Maximum length is " + fe.Param()
+	case "len":
+		return "Length must be " + fe.Param()
+	case "alphanum":
+		return "Only alphanumeric characters are allowed"
+	case "numeric":
+		return "Only numeric characters are allowed"
+	case "oneof":
+		return "Must be one of: " + fe.Param()
+	case "datetime":
+		return "Invalid date format, expected " + fe.Param()
+	default:
+		return "Validation failed on " + fe.Tag()
+	}
 }
 
 // UnauthorizedError sends an unauthorized error response

@@ -62,7 +62,7 @@ func (h *PatientHandler) Search(c *gin.Context) {
 
 	// Validate search criteria
 	if criteria.IsEmpty() {
-		ValidationError(c, "At least one search criterion must be provided")
+		Error(c, http.StatusBadRequest, ErrCodeValidation, "At least one search criterion must be provided")
 		return
 	}
 

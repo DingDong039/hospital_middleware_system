@@ -103,8 +103,8 @@ func TestStaffHandlerCreate(t *testing.T) {
 		{
 			name: "Valid creation",
 			body: map[string]interface{}{
-				"hospital_code": "HOSP_A",
-				"username":      "john.doe",
+				"hospital_code": "HOSPA",
+				"username":      "johndoe",
 				"password":      "SecurePassword123",
 				"role":          "staff",
 			},
@@ -112,7 +112,7 @@ func TestStaffHandlerCreate(t *testing.T) {
 				hr.findByCodeFunc = func(ctx context.Context, code string) (*domain.Hospital, error) {
 					return &domain.Hospital{
 						ID:       "hosp-1",
-						Code:     "HOSP_A",
+						Code:     "HOSPA",
 						NameTH:   "โรงพยาบาล A",
 						NameEN:   "Hospital A",
 						IsActive: true,
@@ -128,8 +128,8 @@ func TestStaffHandlerCreate(t *testing.T) {
 		{
 			name: "Duplicate username",
 			body: map[string]interface{}{
-				"hospital_code": "HOSP_A",
-				"username":      "existing.user",
+				"hospital_code": "HOSPA",
+				"username":      "existinguser",
 				"password":      "password123",
 				"role":          "staff",
 			},
@@ -137,7 +137,7 @@ func TestStaffHandlerCreate(t *testing.T) {
 				hr.findByCodeFunc = func(ctx context.Context, code string) (*domain.Hospital, error) {
 					return &domain.Hospital{
 						ID:   "hosp-1",
-						Code: "HOSP_A",
+						Code: "HOSPA",
 					}, nil
 				}
 				sr.existsByUsernameFunc = func(ctx context.Context, username string) (bool, error) {
@@ -151,7 +151,7 @@ func TestStaffHandlerCreate(t *testing.T) {
 			name: "Invalid hospital",
 			body: map[string]interface{}{
 				"hospital_code": "INVALID",
-				"username":      "john.doe",
+				"username":      "johndoe",
 				"password":      "password123",
 				"role":          "staff",
 			},
@@ -166,7 +166,7 @@ func TestStaffHandlerCreate(t *testing.T) {
 		{
 			name: "Empty username",
 			body: map[string]interface{}{
-				"hospital_code": "HOSP_A",
+				"hospital_code": "HOSPA",
 				"username":      "",
 				"password":      "password123",
 				"role":          "staff",
@@ -178,8 +178,8 @@ func TestStaffHandlerCreate(t *testing.T) {
 		{
 			name: "Short password",
 			body: map[string]interface{}{
-				"hospital_code": "HOSP_A",
-				"username":      "john.doe",
+				"hospital_code": "HOSPA",
+				"username":      "johndoe",
 				"password":      "12345",
 				"role":          "staff",
 			},
@@ -190,7 +190,7 @@ func TestStaffHandlerCreate(t *testing.T) {
 		{
 			name: "Missing hospital_code",
 			body: map[string]interface{}{
-				"username": "john.doe",
+				"username": "johndoe",
 				"password": "password123",
 				"role":     "staff",
 			},
@@ -251,15 +251,15 @@ func TestStaffHandlerLogin(t *testing.T) {
 		{
 			name: "Valid login",
 			body: map[string]interface{}{
-				"username":      "john.doe",
+				"username":      "johndoe",
 				"password":      "correct_password",
-				"hospital_code": "HOSP_A",
+				"hospital_code": "HOSPA",
 			},
 			setupMock: func(sr *mockStaffRepo, hr *mockHospitalRepo) {
 				hr.findByCodeFunc = func(ctx context.Context, code string) (*domain.Hospital, error) {
 					return &domain.Hospital{
 						ID:     "hosp-1",
-						Code:   "HOSP_A",
+						Code:   "HOSPA",
 						NameTH: "โรงพยาบาล A",
 						NameEN: "Hospital A",
 					}, nil
@@ -268,12 +268,12 @@ func TestStaffHandlerLogin(t *testing.T) {
 					return &domain.Staff{
 						ID:           "staff-1",
 						HospitalID:   "hosp-1",
-						Username:     "john.doe",
+						Username:     "johndoe",
 						PasswordHash: correctPassword,
 						IsActive:     true,
 						Hospital: &domain.Hospital{
 							ID:     "hosp-1",
-							Code:   "HOSP_A",
+							Code:   "HOSPA",
 							NameTH: "โรงพยาบาล A",
 							NameEN: "Hospital A",
 						},
@@ -287,19 +287,19 @@ func TestStaffHandlerLogin(t *testing.T) {
 		{
 			name: "Invalid credentials - wrong password",
 			body: map[string]interface{}{
-				"username":      "john.doe",
+				"username":      "johndoe",
 				"password":      "wrong_password",
-				"hospital_code": "HOSP_A",
+				"hospital_code": "HOSPA",
 			},
 			setupMock: func(sr *mockStaffRepo, hr *mockHospitalRepo) {
 				hr.findByCodeFunc = func(ctx context.Context, code string) (*domain.Hospital, error) {
-					return &domain.Hospital{ID: "hosp-1", Code: "HOSP_A"}, nil
+					return &domain.Hospital{ID: "hosp-1", Code: "HOSPA"}, nil
 				}
 				sr.findByUsernameFunc = func(ctx context.Context, username string) (*domain.Staff, error) {
 					return &domain.Staff{
 						ID:           "staff-1",
 						HospitalID:   "hosp-1",
-						Username:     "john.doe",
+						Username:     "johndoe",
 						PasswordHash: correctPassword,
 						IsActive:     true,
 					}, nil
@@ -314,11 +314,11 @@ func TestStaffHandlerLogin(t *testing.T) {
 			body: map[string]interface{}{
 				"username":      "nonexistent",
 				"password":      "password",
-				"hospital_code": "HOSP_A",
+				"hospital_code": "HOSPA",
 			},
 			setupMock: func(sr *mockStaffRepo, hr *mockHospitalRepo) {
 				hr.findByCodeFunc = func(ctx context.Context, code string) (*domain.Hospital, error) {
-					return &domain.Hospital{ID: "hosp-1", Code: "HOSP_A"}, nil
+					return &domain.Hospital{ID: "hosp-1", Code: "HOSPA"}, nil
 				}
 				sr.findByUsernameFunc = func(ctx context.Context, username string) (*domain.Staff, error) {
 					return nil, nil
@@ -331,19 +331,19 @@ func TestStaffHandlerLogin(t *testing.T) {
 		{
 			name: "Inactive account",
 			body: map[string]interface{}{
-				"username":      "inactive.user",
+				"username":      "inactiveuser",
 				"password":      "correct_password",
-				"hospital_code": "HOSP_A",
+				"hospital_code": "HOSPA",
 			},
 			setupMock: func(sr *mockStaffRepo, hr *mockHospitalRepo) {
 				hr.findByCodeFunc = func(ctx context.Context, code string) (*domain.Hospital, error) {
-					return &domain.Hospital{ID: "hosp-1", Code: "HOSP_A"}, nil
+					return &domain.Hospital{ID: "hosp-1", Code: "HOSPA"}, nil
 				}
 				sr.findByUsernameFunc = func(ctx context.Context, username string) (*domain.Staff, error) {
 					return &domain.Staff{
 						ID:           "staff-1",
 						HospitalID:   "hosp-1",
-						Username:     "inactive.user",
+						Username:     "inactiveuser",
 						PasswordHash: correctPassword,
 						IsActive:     false,
 					}, nil
@@ -357,7 +357,7 @@ func TestStaffHandlerLogin(t *testing.T) {
 			name: "Missing username",
 			body: map[string]interface{}{
 				"password":      "password",
-				"hospital_code": "HOSP_A",
+				"hospital_code": "HOSPA",
 			},
 			setupMock:      func(sr *mockStaffRepo, hr *mockHospitalRepo) {},
 			wantStatusCode: http.StatusBadRequest,
@@ -367,8 +367,8 @@ func TestStaffHandlerLogin(t *testing.T) {
 		{
 			name: "Missing password",
 			body: map[string]interface{}{
-				"username":      "john.doe",
-				"hospital_code": "HOSP_A",
+				"username":      "johndoe",
+				"hospital_code": "HOSPA",
 			},
 			setupMock:      func(sr *mockStaffRepo, hr *mockHospitalRepo) {},
 			wantStatusCode: http.StatusBadRequest,
@@ -378,7 +378,7 @@ func TestStaffHandlerLogin(t *testing.T) {
 		{
 			name: "Missing hospital_code",
 			body: map[string]interface{}{
-				"username": "john.doe",
+				"username": "johndoe",
 				"password": "password",
 			},
 			setupMock:      func(sr *mockStaffRepo, hr *mockHospitalRepo) {},
@@ -446,7 +446,7 @@ func TestStaffHandlerCreate_InternalError(t *testing.T) {
 	}
 	hospitalRepo := &mockHospitalRepo{
 		findByCodeFunc: func(ctx context.Context, code string) (*domain.Hospital, error) {
-			return &domain.Hospital{ID: "hosp-1", Code: "HOSP_A"}, nil
+			return &domain.Hospital{ID: "hosp-1", Code: "HOSPA"}, nil
 		},
 	}
 
@@ -456,8 +456,8 @@ func TestStaffHandlerCreate_InternalError(t *testing.T) {
 	router.POST("/staff/create", handler.Create)
 
 	body := map[string]interface{}{
-		"hospital_code": "HOSP_A",
-		"username":      "john.doe",
+		"hospital_code": "HOSPA",
+		"username":      "johndoe",
 		"password":      "password123",
 		"role":          "staff",
 	}

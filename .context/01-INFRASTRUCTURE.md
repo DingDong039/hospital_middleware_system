@@ -24,7 +24,7 @@ services:
 - Hot reload with air (development)
 
 ### Task 1.4: Create Frontend Dockerfile
-- Node 22 Alpine
+- Node 24 Alpine
 - Vite dev server
 
 ## 🔧 Environment Variables

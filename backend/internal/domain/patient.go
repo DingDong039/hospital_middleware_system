@@ -27,14 +27,14 @@ type Patient struct {
 // PatientSearchCriteria contains search parameters for patients
 type PatientSearchCriteria struct {
 	HospitalID  string  // Required - from JWT
-	NationalID  *string `json:"national_id"`
-	PassportID  *string `json:"passport_id"`
-	FirstName   *string `json:"first_name"`
-	MiddleName  *string `json:"middle_name"`
-	LastName    *string `json:"last_name"`
-	DateOfBirth *string `json:"date_of_birth"` // YYYY-MM-DD format
-	PhoneNumber *string `json:"phone_number"`
-	Email       *string `json:"email"`
+	NationalID  *string `json:"national_id" binding:"omitempty,len=13,numeric"`
+	PassportID  *string `json:"passport_id" binding:"omitempty,min=6,max=20,alphanum"`
+	FirstName   *string `json:"first_name" binding:"omitempty,min=2,max=100"`
+	MiddleName  *string `json:"middle_name" binding:"omitempty,min=2,max=100"`
+	LastName    *string `json:"last_name" binding:"omitempty,min=2,max=100"`
+	DateOfBirth *string `json:"date_of_birth" binding:"omitempty,datetime=2006-01-02"` // YYYY-MM-DD format
+	PhoneNumber *string `json:"phone_number" binding:"omitempty,min=9,max=15"`
+	Email       *string `json:"email" binding:"omitempty,email"`
 }
 
 // IsEmpty checks if all search criteria are empty
