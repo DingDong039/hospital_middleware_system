@@ -67,7 +67,7 @@ Hospital Middleware System เป็นระบบ middleware ที่ช่�
 ```bash
 # 1. Clone repository
 git clone <repository-url>
-cd new-hms
+cd hospital_middleware_system
 
 # 2. Copy environment file
 cp .env.example .env
@@ -344,7 +344,7 @@ docker system df
 ## Project Structure
 
 ```
-new-hms/
+hospital_middleware_system/
 ├── backend/                    # Go Backend Service
 │   ├── cmd/main.go            # Entry point
 │   ├── internal/              # Private application code

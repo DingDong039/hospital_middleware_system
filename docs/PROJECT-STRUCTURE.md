@@ -8,7 +8,7 @@ Agnos Hospital Middleware System เป็นระบบ middleware สำห�
 ## Directory Structure
 
 ```
-new-hms/
+hospital_middleware_system/
 ├── backend/                      # Go Backend Service
 │   ├── cmd/
 │   │   └── main.go              # Application entry point
