@@ -48,7 +48,7 @@ export function Alert({ type, title, message, onClose }: AlertProps) {
         {onClose && (
           <button
             onClick={onClose}
-            className="ml-4 text-current opacity-50 hover:opacity-100"
+            className="ml-4 text-current cursor-pointer opacity-50 hover:opacity-100"
           >
             <X className="w-5 h-5" />
           </button>

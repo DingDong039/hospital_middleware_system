@@ -154,7 +154,7 @@ export default function SearchPage() {
           <button
             type="button"
             onClick={() => setExpandFilters(!expandFilters)}
-            className="flex items-center text-blue-600 hover:text-blue-700 font-medium"
+            className="flex items-center text-blue-600 hover:text-blue-700 font-medium cursor-pointer"
           >
             <Filter className="w-4 h-4 mr-2" />
             {expandFilters ? 'ซ่อนตัวกรองเพิ่มเติม' : 'แสดงตัวกรองเพิ่มเติม'}
