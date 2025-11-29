@@ -2,7 +2,7 @@ services:
   # Nginx Reverse Proxy
   nginx:
     image: nginx:alpine
-    container_name: agnos-nginx
+    container_name: hms-nginx
     ports:
       - "80:80"
     volumes:
@@ -11,7 +11,7 @@ services:
       - backend
       - frontend
     networks:
-      - agnos-network
+      - hms-network
     restart: unless-stopped
 
   # Go Backend
@@ -19,7 +19,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: agnos-backend
+    container_name: hms-backend
     environment:
       - SERVER_PORT=${SERVER_PORT}
       - GIN_MODE=${GIN_MODE}
@@ -34,7 +34,7 @@ services:
       postgres:
         condition: service_healthy
     networks:
-      - agnos-network
+      - hms-network
     restart: unless-stopped
 
   # React Frontend
@@ -42,17 +42,20 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: agnos-frontend
+    container_name: hms-frontend
     environment:
       - VITE_API_URL=${VITE_API_URL}
+    volumes:
+      - ./frontend/src:/app/src
+      - /app/node_modules
     networks:
-      - agnos-network
+      - hms-network
     restart: unless-stopped
 
   # PostgreSQL Database
   postgres:
     image: postgres:16-alpine
-    container_name: agnos-postgres
+    container_name: hms-postgres
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
@@ -63,7 +66,7 @@ services:
     ports:
       - "${POSTGRES_PORT_EXTERNAL}:5432"
     networks:
-      - agnos-network
+      - hms-network
     healthcheck:
       test:
         [
@@ -76,7 +79,7 @@ services:
     restart: unless-stopped
 
 networks:
-  agnos-network:
+  hms-network:
     driver: bridge
 
 volumes:
